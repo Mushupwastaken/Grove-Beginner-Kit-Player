@@ -10,7 +10,7 @@ class SerialManager:
         self.port: str = port        
         self._reader: Optional[asyncio.StreamReader] = None
         self._writer: Optional[asyncio.StreamWriter] = None
-        self._lock = asyncio.Lock()
+        self._lock: asyncio.Lock = asyncio.Lock()
 
     async def __aenter__(self) -> Self:
         #Open conn & wait for arduino setup (guestimated time window)
