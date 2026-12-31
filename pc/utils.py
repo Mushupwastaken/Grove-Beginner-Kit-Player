@@ -84,12 +84,8 @@ class FlatMap[T, U]:
         if index < len(self):
             return astuple(self._data[index])
         
-        return
-
     def upper_bound(self, key: T) -> Optional[tuple[T, U]]:
         index: int = bisect.bisect_right(self._data, key, key = lambda entry: entry.key)
         
         if index < len(self):
             return astuple(self._data[index])
-        
-        return
